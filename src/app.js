@@ -17,11 +17,11 @@ function createApp() {
     res.status(201).json({ id, title: todos.get(id) });
   });
 
-  app.del('/todos/:id', (req, res) => {
+  app.delete('/todos/:id', (req, res) => {
     res.sendStatus(todos.delete(Number(req.params.id)) ? 204 : 404);
   });
 
-  app.get('*', (req, res) => {
+  app.get('/{*path}', (req, res) => {
     res.status(404).json({ error: 'not found' });
   });
 
