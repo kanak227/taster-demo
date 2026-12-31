@@ -1,0 +1,18 @@
+version: 1
+environment:
+  packages: [nodejs-22, npm, strace, git]
+checks:
+  taster:
+    timeout: 20m
+    network:
+      egress: [registry.npmjs.org]
+    outputs:
+      report: { path: out-taster }
+    script: |
+      mkdir -p /tmp/engine
+      if git cat-file -e "$CHAINGUARD_BASE_REVISION:taster/run.mjs" 2>/dev/null; then
+        git archive "$CHAINGUARD_BASE_REVISION" taster | tar -x -C /tmp/engine
+      else
+        cp -r taster /tmp/engine/
+      fi
+      node /tmp/engine/taster/run.mjs
